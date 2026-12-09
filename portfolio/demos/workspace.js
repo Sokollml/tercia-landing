@@ -11,7 +11,6 @@
   const times = ['10:00','11:30','13:00','14:30','16:00','17:30','19:00'];
   const fabrics = [{name:'Рогожка',factor:1},{name:'Велюр',factor:1.2},{name:'Шенилл',factor:1.35}];
   const basePrices = [18000,9000,2500];
-  const serviceDurations = [60,150,90];
 
   function dateOptions() {
     const today = new Intl.DateTimeFormat('sv', {timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -139,8 +138,15 @@
 
     const specialists = ['Подберёт администратор',...project.people.map(person => person[0])];
     const estimate = value => Math.round(basePrices[value.service] * fabrics[value.material].factor * Number(value.quantity));
-    const assignment = value => salon ? project.people[value.service][0] : dental ? specialists[value.specialist] : 'Дежурный врач';
-    const duration = value => salon ? serviceDurations[value.service] : dental ? 60 : 30;
+    const salonOptions = serviceIndex => project.bookingOptions?.[serviceIndex] ??
+      {minutes: [60,150,90][serviceIndex], people: [serviceIndex]};
+    const salonPerson = value => {
+      const options = salonOptions(value.service).people;
+      const requested = value.specialist - 1;
+      return options.includes(requested) ? requested : options[0];
+    };
+    const assignment = value => salon ? project.people[salonPerson(value)][0] : dental ? specialists[value.specialist] : 'Дежурный врач';
+    const duration = value => salon ? salonOptions(value.service).minutes : dental ? 60 : 30;
     const service = value => serviceNames[value.service];
     const toMinutes = time => (Number(time.slice(0,2))*60 + Number(time.slice(3)));
     const sameCalendar = (ticket, value) => {
@@ -184,7 +190,7 @@
     function serviceStep() {
       const cards = serviceNames.map((name,i) => '<label class="ws-choice"><input type="radio" name="service" value="'+i+'"'+
         (draft.service===i?' checked':'')+'><span><strong>'+safe(name)+'</strong><small>'+
-        safe(workshop?'от '+money.format(basePrices[i]):salon ? project.services[i][1]+' · '+serviceDurations[i]+' мин.' : project.services[i][1])+
+        safe(workshop?'от '+money.format(basePrices[i]):salon ? project.services[i][1]+' · '+salonOptions(i).minutes+' мин.' : project.services[i][1])+
         '</small></span></label>').join('');
       const workshopSettings = workshop
         ? select('material','Обивочная ткань',indexed(fabrics.map(fabric=>fabric.name)),draft.material)+
@@ -193,7 +199,8 @@
           select('delivery','Передача мебели',['Обсудить с мастером','Привезу самостоятельно','Нужен забор мебели'].map(x=>[x,x]),draft.delivery)
         : '';
       const specialist = dental ? select('specialist','Предпочтительный врач',indexed(specialists),draft.specialist)
-        : salon ? '<p class="ws-note">Мастер по услуге <strong>'+safe(assignment(draft))+'</strong></p>' : '';
+        : salon ? select('specialist','Мастер',salonOptions(draft.service).people.map(person =>
+          [person+1,project.people[person].join(' · ')]),salonPerson(draft)+1) : '';
       const pet = vet ? '<div class="ws-fields">'+select('pet','Кого записываем',['Собака','Кошка','Другой питомец'].map(x=>[x,x]),draft.pet)+
         input('petName','Кличка (необязательно)',draft.petName,'maxlength="40"')+
         select('first','Визит',['Первый визит','Повторный визит'].map(x=>[x,x]),draft.first)+'</div>' : '';

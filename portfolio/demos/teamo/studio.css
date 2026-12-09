@@ -1,0 +1,21 @@
+.teamo { --page:#f8efeb; --ink:#301921; --accent:#742a40; --muted:#664650; --line:#ddc8c8; --tint:#eedcd7; }
+.teamo .brand-inner > .button { border-radius:0; }
+.teamo .hero-section { min-height:clamp(490px,50vw,690px); }
+.teamo .hero-copy { background:#431a29; }
+.teamo .hero-section h1 { font-size:clamp(3.3rem,6.6vw,6.8rem); max-width:9ch; letter-spacing:-.06em; }
+.teamo .hero-copy .secondary { background:transparent; color:#ffe9e8; border-color:#deb5bc; }
+.teamo .hero-visual img { object-position:52% 43%; }
+.teamo .service-tiles { gap:16px; }
+.teamo .service-tile { background:#fcf6f2; border-inline:1px solid var(--line); }
+.teamo-feature { display:grid; grid-template-columns:1fr .95fr; align-items:stretch; background:#4d1f30; color:white; }
+.teamo-feature img { width:100%; height:100%; object-fit:cover; aspect-ratio:1.55; }
+.teamo-feature > div { align-self:center; padding:clamp(22px,6vw,72px); }
+.teamo-feature h2 { font:600 clamp(2rem,4vw,4rem)/1.02 var(--display); letter-spacing:-.045em; margin:0; }
+.teamo-feature .eyebrow,.teamo-feature p { color:#f0d7d4; }
+.teamo-feature p:not(.eyebrow) { margin:13px 0 17px; }
+.teamo-feature .button { background:#f6ddd8; color:#451726; border-radius:0; }
+@media(max-width:680px) {
+  .teamo .hero-section { min-height:0; }
+  .teamo .hero-section h1 { font-size:clamp(2.6rem,11vw,4rem); }
+  .teamo-feature { grid-template-columns:1fr; }
+}
