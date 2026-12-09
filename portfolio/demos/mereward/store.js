@@ -97,6 +97,18 @@
     feedback.textContent=t('Пробный заказ оформлен. Получение: ','Demo order complete. Delivery: ')+method+'.';
     feedback.focus();
   });
+  document.querySelectorAll('form[data-kit]').forEach(form=>{
+    const checks=Array.from(form.querySelectorAll('[name=include]')), sum=form.querySelector('[data-kit-total]'),note=form.querySelector('[data-kit-status]');
+    const chosen=()=>checks.filter(c=>c.checked);
+    function refresh(){for(const c of checks){const s=form.elements['size-'+c.value];s.disabled=!c.checked;s.required=c.checked}
+      sum.textContent=price(chosen().reduce((n,c)=>n+products.get(c.value).price,0));form.querySelector('[type=submit]').disabled=!chosen().length;note.replaceChildren()}
+    form.addEventListener('change',refresh);refresh();
+    form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity()||!chosen().length)return;
+      const add=chosen().map(c=>({id:c.value,size:form.elements['size-'+c.value].value}));
+      if(add.some(v=>!products.has(v.id)||!allows(v.id,v.size)))return;
+      if(add.some(v=>entries.some(x=>x.id===v.id&&x.size===v.size&&x.quantity>=5))){note.textContent=t('В сумке уже пять вещей одного размера. Комплект не добавлен.','One size already has five pieces in your bag. Nothing was added.');return}
+      for(const v of add){const existing=entries.find(x=>x.id===v.id&&x.size===v.size);if(existing)existing.quantity++;else entries.push({...v,quantity:1})}save();note.replaceChildren(document.createTextNode(t('Добавлено вещей: ','Pieces added: ')+add.length+'. '),element('a',t('Открыть сумку →','View bag →'),{href:links+'cart/'}))})
+  });
   const finder = document.querySelector('#fit-finder');
   if (finder) {
     const groups = {top:['bust'],bottom:['waist','hips']};

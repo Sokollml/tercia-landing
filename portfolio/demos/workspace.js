@@ -134,6 +134,8 @@
     let staffStatus='all';
     let staffSort='recent';
     let staffDate='';
+    let staffPerson='all';
+    let clientMessage='';
     let staffMessage='';
 
     const specialists = ['Подберёт администратор',...project.people.map(person => person[0])];
@@ -154,8 +156,13 @@
       return !dental || assignment(ticket) === assignment(value) || ticket.specialist === 0 || value.specialist === 0;
     };
 
+    const endTime = (time, minutes) => {
+      const end=toMinutes(time)+minutes;
+      return String(Math.floor(end/60)).padStart(2,'0')+':'+String(end%60).padStart(2,'0');
+    };
     function available(value, ignoredId='') {
-      return times.filter(time => {
+      const starts = salon ? Array.from({length:22},(_,i)=>String(10+Math.floor(i/2)).padStart(2,'0')+':'+(i%2?'30':'00')) : times;
+      return starts.filter(time => {
         const start = toMinutes(time);
         const finish = start + duration(value);
         return finish <= 21*60 && !database.tickets.some(ticket =>
@@ -172,6 +179,7 @@
           ['Объём работ',value.condition],['Передача мебели',value.delivery],['Оценка от',money.format(estimate(value))]]
         : [['Услуга',service(value)],['Специалист',assignment(value)],['Дата и время',value.time ? prettyDate(value.date)+' · '+value.time : prettyDate(value.date)],
           ['Длительность',duration(value)+' мин.']];
+      if (salon) { rows.push(['Стоимость',project.services[value.service][1]]); if(value.time) rows.push(['Окончание визита',endTime(value.time,duration(value))+' по Москве']); }
       if (vet) rows.push(['Питомец',value.pet+(value.petName ? ' · '+value.petName : '')],['Тип визита',value.first]);
       if (includeContact) rows.push(['Клиент',value.name],['Email',value.email],['Телефон',value.phone || '—'],['Источник',value.source]);
       return rows;
@@ -211,9 +219,15 @@
     function scheduleSlots(value, id='', fieldPrefix='') {
       const slotList = available(value,id);
       const chosen = slotList.includes(value.time) ? value.time : '';
+      if (salon && slotList.length) {
+        const part = (title, items) => items.length ? '<div class="ta-time-group"><strong>'+title+'</strong><div>'+items.map(time=>
+          '<label><input type="radio" name="'+fieldPrefix+'time" value="'+time+'"'+(chosen===time?' checked':'')+' required><span>'+time+'–'+endTime(time,duration(value))+'</span></label>').join('')+'</div></div>' : '';
+        return '<fieldset class="ws-slots ta-slots"><legend>Свободное время по Москве</legend><p>Начало и окончание визита. Выберите один интервал.</p>'+
+          part('Утро',slotList.filter(v=>v<'12:00'))+part('День',slotList.filter(v=>v>='12:00' && v<'17:00'))+part('Вечер',slotList.filter(v=>v>='17:00'))+'</fieldset>';
+      }
       return '<fieldset class="ws-slots"><legend>Доступное время</legend>'+
         (slotList.length ? '<div>'+slotList.map(time=>'<label><input type="radio" name="'+fieldPrefix+'time" value="'+time+'"'+
-          (chosen===time?' checked':'')+' required><span>'+time+'</span></label>').join('')+'</div>'
+          (chosen===time?' checked':'')+' required><span>'+time+(salon?'–'+endTime(time,duration(value)):'')+'</span></label>').join('')+'</div>'
           : '<p class="ws-note">На эту дату свободных слотов нет. Выберите другой день.</p>')+'</fieldset>';
     }
 
@@ -253,7 +267,7 @@
         : 'Выберите услугу и удобное время. Запрос появится в кабинете администратора.';
       const sidebar = '<aside class="ws-side"><h2>'+ (workshop?'Предварительная оценка':'Детали записи')+'</h2>'+
         (workshop ? '<div class="ws-amount">'+safe(money.format(estimate(draft)))+'</div><p>Итог зависит от состояния мебели и дополнительных работ.</p>' : '')+
-        details(summaryRows(draft))+'<div class="ws-side-links">'+button('Мои заявки','client','class="alt"')+
+        (salon&&salonOptions(draft.service).image?'<figure class="ta-book-photo"><img src="'+safe(new URL('images/'+salonOptions(draft.service).image+'.jpg',siteUrl).href)+'" alt="" width="619" height="619"></figure>':'')+details(summaryRows(draft))+(salon&&salonOptions(draft.service).prep?'<div class="ta-cheatsheet"><strong>Подготовка к визиту</strong><p>'+safe(salonOptions(draft.service).prep)+'</p></div>':'')+'<div class="ws-side-links">'+button('Мои заявки','client','class="alt"')+
         (salon ? '<a class="button secondary" href="'+safe(project.map)+'" target="_blank" rel="noopener">Запись в Яндексе</a>' : '')+'</div></aside>';
       panel.innerHTML=heading(company,headline,instruction)+'<ol class="ws-progress">'+stepNames.map((label,i)=>
         '<li'+(i===currentStep?' aria-current="step"':'')+' data-step="'+(i<currentStep?'done':i===currentStep?'current':'next')+'"><span>'+(i+1)+'</span>'+safe(label)+'</li>').join('')+
@@ -280,9 +294,11 @@
     function renderClient() {
       const items = database.tickets.filter(ticket=>!ticket.example).slice().reverse();
       panel.innerHTML=heading(company,'Мои заявки','Статус, время и номер каждой заявки, оформленной в этой вкладке.')+
+        (salon?'<p role="status" class="ws-feedback">'+safe(clientMessage)+'</p>':'')+
         '<section class="ws-surface ws-client">'+(items.length ? items.map(ticket =>
           '<article class="ws-client-row"><div><strong>'+safe(service(ticket))+'</strong><p>'+safe(ticket.id)+'</p></div>'+badge(ticket.status)+
           '<div>'+details(summaryRows(ticket))+(ticket.price ? '<p>Согласованная стоимость '+safe(money.format(ticket.price))+'</p>' : '')+'</div>'+
+          (salon&&['new','active'].includes(ticket.status)?'<details class="ws-reschedule"><summary>Перенести визит</summary><form data-client-move data-ticket="'+safe(ticket.id)+'">'+schedule(ticket,ticket.id,'client-')+'<p>После переноса администратор подтвердит новое время.</p><button type="submit">Выбрать это время</button><p class="ws-feedback" role="status"></p></form></details>':'')+
           ((ticket.status==='new'||ticket.status==='active') ? button('Отменить заявку','client-cancel','class="alt" data-id="'+ticket.id+'"') : '')+'</article>').join('')
           : '<p>Здесь появятся ваши заявки после отправки формы.</p>')+
         '<div class="ws-actions">'+button(workshop?'Новая заявка':'Новая запись','new-form')+'</div></section>';
@@ -291,7 +307,7 @@
     function visibleTickets() {
       const query = staffQuery.trim().toLocaleLowerCase('ru');
       return database.tickets.filter(ticket =>
-        (staffStatus==='all' || ticket.status===staffStatus) && (!staffDate || ticket.date===staffDate) &&
+        (staffStatus==='all' || ticket.status===staffStatus) && (!salon || staffPerson==='all' || String(salonPerson(ticket))===staffPerson) && (!staffDate || ticket.date===staffDate) &&
         [ticket.id,ticket.name,ticket.email,ticket.phone,service(ticket),ticket.petName,ticket.source]
           .some(value=>String(value||'').toLocaleLowerCase('ru').includes(query))
       ).sort((a,b)=>staffSort==='date' ? (a.date+' '+a.time).localeCompare(b.date+' '+b.time) : b.created.localeCompare(a.created));
@@ -326,7 +342,14 @@
         '<button type="submit" class="alt">Добавить заметку</button></form></section>';
     }
 
+    function updateAgenda() {
+      const el=panel.querySelector('[data-shift]'); if(!el)return;
+      const date=staffDate||todayOptions[0];
+      const items=database.tickets.filter(t=>t.date===date && ['new','active'].includes(t.status) && (staffPerson==='all'||String(salonPerson(t))===staffPerson)).sort((a,b)=>a.time.localeCompare(b.time));
+      el.innerHTML='<h3>Смена · '+safe(prettyDate(date))+'</h3>'+(items.length?'<ul>'+items.map(t=>'<li><strong>'+safe(t.time+'–'+endTime(t.time,duration(t)))+'</strong> · '+safe(assignment(t))+' · '+safe(service(t))+' · '+safe(t.name)+'</li>').join('')+'</ul>':'<p>На эту смену у выбранных мастеров нет запланированных визитов.</p>');
+    }
     function renderQueue() {
+      updateAgenda();
       const visible=visibleTickets();
       const selected=visible.find(ticket=>ticket.id===selectedId) || visible[0];
       selectedId=selected?.id || '';
@@ -357,7 +380,8 @@
         '<div class="ws-fields">'+select('filter','Статус',[['all','Все статусы'],...Object.entries(statuses)],staffStatus)+
         select('sort','Сортировка',[['recent','Сначала новые'],['date','По дате визита']],staffSort)+
         (workshop?'':select('filter-date','Дата',['',...todayOptions].map(date=>[date,date?prettyDate(date):'Все даты']),staffDate))+
-        '</div><div data-work-queue></div></section><div data-work-detail></div></div>';
+        (salon?select('filter-person','Мастер',[['all','Все мастера'],...indexed(project.people.map(p=>p[0]))],staffPerson):'')+
+        '</div>'+(salon?'<section class="ta-agenda" data-shift aria-label="Расписание смены"></section>':'')+'<div data-work-queue></div></section><div data-work-detail></div></div>';
       renderQueue();
     }
 
@@ -472,6 +496,17 @@
     }
 
     panel.addEventListener('submit',event=>{
+      if(salon && event.target.matches('[data-client-move]')){
+        event.preventDefault();
+        const form=event.target,t=ticketById(form.dataset.ticket);
+        if(!t||t.example||!['active','new'].includes(t.status))return;
+        const fields=new FormData(form),date=fields.get('client-date'),time=fields.get('client-time');
+        const feedback=form.querySelector('.ws-feedback');
+        if(!todayOptions.includes(date)||!available({...t,date},t.id).includes(time)){feedback.textContent='Выберите свободное время.';return}
+        if(date===t.date && time===t.time){feedback.textContent='Это текущее время визита. Выберите другое.';return}
+        t.date=date;t.time=time;t.status='new';log(t,'Клиент перенёс визит: '+prettyDate(date)+' · '+time);
+        clientMessage='Запись '+t.id+' перенесена. Ожидает подтверждения администратора.';renderClient();return;
+      }
       if (!event.target.matches('[data-booking-form], [data-note-form], [data-estimate-form], [data-move-form]')) return;
       event.preventDefault();
       if (event.target.matches('[data-booking-form]')) nextStep(event.target);
@@ -510,6 +545,11 @@
         panel.querySelectorAll('[data-work=metric]').forEach(metric=>metric.setAttribute('aria-pressed',String(metric.dataset.status===staffStatus)));
         panel.querySelectorAll('[data-work=calendar]').forEach(day=>day.setAttribute('aria-pressed',String(day.dataset.date===staffDate)));
         renderQueue();
+      }
+      if(salon && field.name==='filter-person'){staffPerson=field.value; renderQueue()}
+      if(salon && field.name==='client-date'){
+        const form=field.closest('[data-client-move]'),t=ticketById(form?.dataset.ticket);
+        if(t) form.querySelector('.ws-slots').outerHTML=scheduleSlots({...t,date:field.value,time:''},t.id,'client-');
       }
       if (field.name==='move-date') {
         const ticket=ticketById(selectedId);
@@ -561,6 +601,7 @@
         const ticket=ticketById(control.dataset.id);
         if (!ticket) return;
         ticket.status='cancelled';
+        if(salon)clientMessage='Запись '+ticket.id+' отменена.';
         log(ticket,'Заявка отменена клиентом');
         renderClient();
         return;
