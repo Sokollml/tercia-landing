@@ -1,0 +1,248 @@
+{
+  "PIECES": [
+    [
+      "ashford",
+      "outer",
+      38900,
+      "Пальто Ashford|Ashford wrap coat",
+      "Верблюжий|Camel",
+      "90% шерсть, 10% кашемир. Подкладка из вискозы.|90% wool, 10% cashmere. Viscose lining.",
+      "Длинное пальто с запахом. Пояс можно завязать сбоку или оставить свободным поверх жакета.|A long wrap coat. Tie the belt to one side or leave it loose over a blazer.",
+      "Мягкое плечо, карманы в боковых швах и высокая задняя шлица. Свободная пройма оставляет место для второго слоя.|A soft shoulder, side-seam pockets and a high back vent. The generous armhole makes room for a second layer.",
+      "Проветрите после носки. Храните на широких плечиках, пояс оставьте развязанным. Для глубокой чистки отдайте специалисту.|Air after wear. Store on a broad hanger with the belt undone. Leave deep cleaning to a specialist.",
+      "Носите поверх Ellis с графитовыми брюками. Отверните лацканы, чтобы виднелась линия воротника блузы.|Layer over Ellis and graphite trousers. Turn the lapels back to reveal the blouse collar.",
+      [
+        113,
+        114,
+        115,
+        116
+      ]
+    ],
+    [
+      "fitzroy",
+      "tailoring",
+      24900,
+      "Жакет Fitzroy|Fitzroy blazer",
+      "Эспрессо|Espresso",
+      "98% шерсть, 2% эластан. Подкладка из вискозы.|98% wool, 2% elastane. Viscose lining.",
+      "Удлинённый однобортный жакет с мягким плечом. Сидит свободно поверх рубашки или тонкого трикотажа.|A longer single-breasted blazer with a soft shoulder and room for a shirt or a fine knit.",
+      "Две шлицы не дают спинке собираться, когда вы садитесь. Лацкан мягко перекатывается к застёжке.|Twin vents keep the back smooth when seated. The lapel rolls softly towards the fastening.",
+      "Проветривайте на плечиках. Смахивайте пыль мягкой щёткой по направлению ворса. Профессиональная чистка.|Air on a hanger. Brush gently in the direction of the nap. Professionally clean.",
+      "Оставьте жакет расстёгнутым с блузой Ellis или положите платок Hartley под лацкан.|Wear open over the Ellis blouse or tuck the Hartley scarf beneath the lapel.",
+      [
+        71,
+        72,
+        73,
+        74
+      ]
+    ],
+    [
+      "ellis",
+      "shirts",
+      14900,
+      "Блуза Ellis|Ellis silk blouse",
+      "Слоновая кость|Ivory",
+      "100% натуральный шёлк.|100% silk.",
+      "Прямая блуза с мягкими манжетами. Нижний край достаточно длинный, чтобы не выбиваться из брюк при движении.|A straight blouse with soft cuffs. The hem stays neatly tucked into trousers when you move.",
+      "Скрытая планка оставляет перед гладким. Тонкий шов не добавляет объёма под жакетом.|A concealed placket keeps the front clean. Fine seams sit smoothly under a jacket.",
+      "Стирайте вручную в холодной воде средством для шёлка. Промокните полотенцем и сушите вдали от солнца.|Hand wash cold with silk detergent. Blot in a towel and dry away from sunlight.",
+      "Заправьте в Langley, чуть выпустив ткань над поясом. Одну манжету можно отвернуть поверх рукава жакета.|Tuck into Langley, leaving a little ease above the waistband. Turn a cuff back over the blazer sleeve.",
+      [
+        64,
+        65,
+        66,
+        67
+      ]
+    ],
+    [
+      "langley",
+      "tailoring",
+      18900,
+      "Брюки Langley|Langley trousers",
+      "Графит|Graphite",
+      "96% шерсть, 4% эластан.|96% wool, 4% elastane.",
+      "Высокая посадка и прямая широкая штанина. Защипы раскрываются в движении, линия пояса остаётся собранной.|A high waist and wide, straight leg. The pleats open as you move while the waistband stays defined.",
+      "Боковые карманы спрятаны под линией защипа. Длина в таблице измерена по внутреннему шву.|Side pockets sit under the pleat line. The length in the chart is the inside leg.",
+      "Храните сложенными по стрелке. Отпаривайте с изнанки без давления. Для чистки обратитесь к специалисту.|Fold along the crease. Steam from the reverse without pressing. Professionally clean.",
+      "Примеряйте с той высотой каблука, с которой будете носить брюки. Край должен слегка касаться подъёма.|Try them on with your usual heel height. The hem should just skim the top of the foot.",
+      [
+        78,
+        79,
+        80,
+        81
+      ]
+    ],
+    [
+      "arden",
+      "knit",
+      16900,
+      "Кардиган Arden|Arden cardigan",
+      "Бордо|Oxblood",
+      "100% шерсть мериноса.|100% merino wool.",
+      "Тонкий кардиган до бедра с круглым вырезом. Нижняя резинка мягко собирает край поверх юбки.|A fine, hip-length cardigan with a round neck. The ribbed hem sits gently over a skirt.",
+      "Узкая планка с пуговицами в тон, эластичные манжеты. Гладкое полотно удобно носить под пальто.|A narrow placket with tonal buttons and ribbed cuffs. The smooth knit layers easily under a coat.",
+      "Бережно стирайте вручную в прохладной воде. Разложите на полотенце, придав исходную форму. Храните сложенным.|Gently hand wash cool. Reshape on a towel and dry flat. Store folded.",
+      "Застегните средние пуговицы и оставьте нижнюю расстёгнутой рядом с поясом юбки Wren.|Fasten the middle buttons and leave the lowest open at the waist of the Wren skirt.",
+      [
+        54,
+        55,
+        56,
+        57
+      ]
+    ],
+    [
+      "wren",
+      "skirts",
+      17900,
+      "Юбка Wren|Wren pleated skirt",
+      "Сливочный|Cream",
+      "100% полиэстер с термофиксированным плиссе. Подкладка из вискозы.|100% polyester with heat-set pleats. Viscose lining.",
+      "Юбка миди с узким поясом. Складки расходятся от талии и сохраняют вертикальную линию в движении.|A midi skirt with a narrow waistband. Pleats open from the waist and keep their line in motion.",
+      "Потайная молния в боковом шве. Лёгкая подкладка заканчивается выше края юбки.|A concealed side zip keeps the waist smooth. A light lining finishes above the hem.",
+      "Деликатная стирка при 30 °C в мешке. Сушите в расправленном виде. Не прижимайте складки утюгом.|Wash gently at 30°C in a mesh bag. Hang to dry. Do not press the pleats flat.",
+      "Носите с коротким трикотажем, чтобы оставить пояс открытым. В пару подойдут балетки или невысокие сапоги.|Pair with a shorter knit to show the waistband. Ballet flats or low-heeled boots finish the look.",
+      [
+        76,
+        77,
+        78,
+        79
+      ]
+    ],
+    [
+      "hartley",
+      "silk",
+      7900,
+      "Платок Hartley|Hartley silk square",
+      "Кремовый и бордо|Cream and oxblood",
+      "100% шёлковый твил.|100% silk twill.",
+      "Квадрат 65 × 65 см с контрастным кантом. Достаточно длины для небольшого узла у шеи.|A 65 × 65 cm square with a contrast border. Long enough for a small knot at the neck.",
+      "Тонкий конный рисунок обрамлён двойной полосой. После диагонального сложения бордовый кант остаётся виден.|A fine equestrian sketch sits within a double border. A diagonal fold keeps the oxblood edge visible.",
+      "Ручная стирка в холодной воде без замачивания. Расправьте на полотенце и утюжьте с изнанки на низкой температуре.|Hand wash cold without soaking. Dry flat and iron on the reverse on low heat.",
+      "Сложите по диагонали и проденьте под лацкан Fitzroy или завяжите свободным узлом на ручке сумки.|Fold on the bias and slip beneath a Fitzroy lapel, or tie loosely around a bag handle.",
+      [
+        65
+      ]
+    ]
+  ],
+  "DEPTS": {
+    "outer": "Пальто|Coats",
+    "tailoring": "Костюмная группа|Tailoring",
+    "shirts": "Блузы|Blouses",
+    "knit": "Трикотаж|Knitwear",
+    "skirts": "Юбки|Skirts",
+    "silk": "Аксессуары|Accessories"
+  },
+  "LOOKS": [
+    [
+      "walk",
+      "city",
+      "Утро в городе|A morning in town",
+      "Пальто задаёт силуэт, молочный шёлк добавляет света у лица, а широкие брюки продолжают линию лацкана. Пояс завяжите неплотно, чтобы сохранить объём.|The coat sets the silhouette, ivory silk reflects light towards the face and wide trousers echo the line of the lapel. Knot the belt loosely to keep its volume.",
+      [
+        "ashford",
+        "ellis",
+        "langley"
+      ]
+    ],
+    [
+      "study",
+      "salon",
+      "Воскресенье в гостиной|Sunday in the drawing room",
+      "Бордовый меринос рядом со сливочным плиссе. Нижнюю пуговицу оставляем свободной, чтобы кардиган не закрывал пояс, а складки двигались при ходьбе.|Oxblood merino beside cream pleats. Leave the lowest button open so the cardigan clears the waistband and the skirt swings as you walk.",
+      [
+        "arden",
+        "wren"
+      ]
+    ],
+    [
+      "desk",
+      "hero",
+      "После полудня|After noon",
+      "Жакет цвета эспрессо собирает образ для встречи. Блуза остаётся светлой основой, а край шёлкового платка можно выпустить поверх лацкана.|An espresso blazer anchors a meeting-day outfit. Keep the blouse pale and bring the edge of a silk square over one lapel.",
+      [
+        "fitzroy",
+        "ellis",
+        "hartley"
+      ]
+    ]
+  ],
+  "NOTES": [
+    [
+      "on-layering",
+      "city",
+      "Гардероб|Wardrobe",
+      "Как собрать три слоя|The art of three layers",
+      "От блузы до пальто — проверяем длину, объём и то, как вещи ведут себя в движении.|From blouse to coat, consider length, ease and the way each piece moves.",
+      [
+        [
+          "Начните с манжеты|Begin at the cuff",
+          "Застегните блузу и согните руку в локте. Манжета должна оставаться у запястья. Поверх наденьте жакет и вытяните руки вперёд. Если блуза тянет в спине, поправьте её у плеч, прежде чем оценивать размер жакета.|Button the blouse and bend an elbow. The cuff should stay at the wrist. Add the blazer and reach forward. If the blouse pulls across your back, settle it at the shoulders before judging the jacket fit."
+        ],
+        [
+          "Оставьте воздух у плеча|Leave room at the shoulder",
+          "Примеряйте пальто с тем жакетом, с которым будете его носить. Поднимите руки, как будто держитесь за поручень, затем опустите их. Если пальто каждый раз приходится одёргивать, примерьте соседний размер.|Try the coat over your usual blazer. Reach up as if holding a rail, then lower your arms. If you have to pull the coat back into place each time, try the next size."
+        ],
+        [
+          "Пройдитесь перед зеркалом|Take a few steps",
+          "Завяжите пояс сбоку и пройдитесь. Прямые брюки должны двигаться свободно под полами. Для более мягкой линии оставьте пальто открытым, а жакет застегните на одну пуговицу.|Tie the belt at the side and walk a few paces. Straight trousers should swing freely beneath the coat. For a softer line, leave the coat open and fasten one jacket button."
+        ]
+      ],
+      [
+        "ashford",
+        "fitzroy",
+        "ellis"
+      ]
+    ],
+    [
+      "fabric-notebook",
+      "swatches",
+      "Материал|Material",
+      "Три ткани крупным планом|Three fabrics up close",
+      "Что меняется, когда рядом оказываются костюмная шерсть, шёлк и меринос.|What changes when tailoring wool, silk and merino sit side by side.",
+      [
+        [
+          "Шерсть держит линию|Wool holds a line",
+          "На брюках Langley защипы раскрываются при шаге и возвращаются на место. После носки повесьте брюки по стрелкам. Щётка с мягким ворсом поможет снять поверхностную пыль между чистками.|The Langley pleats open as you walk and settle back into place. Hang the trousers along their crease after wear. A soft brush lifts surface dust between cleans."
+        ],
+        [
+          "Шёлк отражает свет|Silk catches the light",
+          "У блузы Ellis поверхность мягкая и текучая. У платка Hartley диагональное плетение твила держит небольшой узел. Из одной и той же нити получаются вещи с совершенно разным поведением.|The Ellis blouse has a fluid surface. The diagonal weave of the Hartley twill gives a small knot structure. A single fibre can produce two very different pieces."
+        ],
+        [
+          "Дайте трикотажу отдохнуть|Let knitwear rest",
+          "Кардиган Arden храните сложенным на полке. После ручной стирки расправьте резинку и манжеты, разложите на сухом полотенце и дайте полностью высохнуть, прежде чем убрать в шкаф.|Keep the Arden cardigan folded. After hand washing, reshape the hem and cuffs, lay it on a dry towel and let it dry completely before putting it away."
+        ]
+      ],
+      [
+        "langley",
+        "ellis",
+        "arden"
+      ]
+    ],
+    [
+      "silk-square",
+      "hartley",
+      "Практика|How to wear it",
+      "Один платок, три узла|One square, three knots",
+      "Небольшой шёлковый квадрат меняет пропорции воротника, лацкана и ручки сумки.|A small silk square changes the proportions of a collar, a lapel and a bag handle.",
+      [
+        [
+          "У воротника|At the collar",
+          "Сложите платок по диагонали. От длинной стороны сверните полоску шириной примерно в два пальца. Оберните вокруг шеи один раз и завяжите свободный узел чуть сбоку. Под него должен проходить палец.|Fold the square on the bias. Roll from the long side into a strip about two fingers wide. Wrap once around the neck and knot loosely to one side. Leave room for a finger."
+        ],
+        [
+          "Под лацканом|Beneath a lapel",
+          "Сложите квадрат треугольником, накиньте на плечи и уберите концы под лацканы жакета. Оставьте видимым только край канта. Шёлк добавит цвет у лица и повторит линию блузы.|Fold into a triangle, drape it around the shoulders and slip the ends under the jacket lapels. Let only the border show. The silk adds colour near the face and follows the line of the blouse."
+        ],
+        [
+          "На ручке сумки|On a bag handle",
+          "Закрепите один конец свободным узлом у основания ручки, сделайте два оборота и оставьте короткий хвост. Вечером снимите платок и расправьте, чтобы шёлк не оставался заломанным.|Loosely knot one end at the base of a handle, wind twice and leave a short tail. At the end of the day, remove the scarf and smooth it out to let the silk recover."
+        ]
+      ],
+      [
+        "hartley",
+        "fitzroy"
+      ]
+    ]
+  ]
+}
