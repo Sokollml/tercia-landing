@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge-base support bot with n8n and Telegram | Tercia</title>
+  <meta name="description" content="See how Tercia’s in-house n8n demo answers Telegram support questions from an approved knowledge base and routes exceptions to a person.">
+  <link rel="canonical" href="https://tercia.dev/en/n8n-support/">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Tercia home">Tercia<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../#work">All demos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap demo-hero">
+        <div>
+          <p class="eyebrow">In-house demo</p>
+          <h1>Knowledge-base support bot <span>with n8n</span></h1>
+          <p class="intro">Customers ask questions in Telegram. The workflow replies using approved help articles and sends questions it cannot answer to a support team member.</p>
+          <div class="actions">
+            <a class="button" href="#examples">See example conversations</a>
+          </div>
+        </div>
+        <img class="workflow-preview" src="../assets/support-en-preview.jpg" width="1200" height="800" alt="Support workflow showing a Telegram question, a knowledge-base lookup, and two outcomes: an answer or a human handoff">
+      </div>
+    </section>
+    <section class="section" aria-labelledby="workflow-title">
+      <div class="wrap section-grid">
+        <h2 id="workflow-title">How it works</h2>
+        <ol class="workflow-steps">
+          <li><strong>A customer asks a question in Telegram.</strong> The incoming message starts the n8n workflow.</li>
+          <li><strong>n8n looks up the answer.</strong> The workflow searches an approved knowledge base for relevant guidance.</li>
+          <li><strong>The bot replies or hands over.</strong> It sends a Telegram reply when the knowledge base covers the question. Otherwise, it routes the question to a person.</li>
+        </ol>
+      </div>
+    </section>
+    <section class="section work" id="examples" aria-labelledby="examples-title">
+      <div class="wrap">
+        <h2 id="examples-title">Example conversations</h2>
+        <p class="section-intro">These sample replies use a fictional store’s support policies.</p>
+        <div class="case-grid example-grid">
+          <article class="case case-body">
+            <h3>Answer from the knowledge base</h3>
+            <dl>
+              <dt>Customer</dt>
+              <dd>Where can I download my invoice?</dd>
+              <dt>Bot</dt>
+              <dd>Open Orders in your account, select the order, then choose Download invoice.</dd>
+            </dl>
+          </article>
+          <article class="case case-body">
+            <h3>Handoff to support</h3>
+            <dl>
+              <dt>Customer</dt>
+              <dd>I think I was charged twice for one order. Can you check?</dd>
+              <dt>Bot</dt>
+              <dd>I’ll pass this to a support team member who can review the charges.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section contact" id="contact">
+      <div class="wrap section-grid">
+        <h2>Need a workflow like this?</h2>
+        <div>
+          <p>Share where customers contact you, where your help articles live, and which questions your team should handle. We can walk you through the demo and discuss how to adapt it.</p>
+          <a class="button" href="mailto:info@tercia.dev?subject=n8n%20support%20bot%20demo">Email info@tercia.dev</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Tercia</span>
+      <a href="../#work">All demos</a>
+      <a href="https://www.goodfirms.co/company/tercia">GoodFirms profile</a>
+    </div>
+  </footer>
+</body>
+</html>
